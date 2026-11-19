@@ -25,11 +25,27 @@ def get_user_operation():
             print("It is not valid enter data")
 
 
-def open_calculator():
+def entering_data():
     first_user_number = get_user_number("1")
     user_operation_symbol,user_operation = get_user_operation()
     second_user_number = get_user_number("2")
     print(f"{first_user_number} {user_operation_symbol} {second_user_number} = {user_operation(first_user_number,second_user_number)}")
+
+def want_user_stop_program():
+    while True:
+        continue_text = input("Continue Y/N?: ")
+        if continue_text == "Y":
+            return False
+        elif continue_text == "N":
+            return True
+        else:
+            print("Pleace enter Y or N")
+
+def open_calculator():
+    while True:
+        entering_data()
+        if want_user_stop_program(): break
+        
 
 if __name__ == "__main__":
     open_calculator()
