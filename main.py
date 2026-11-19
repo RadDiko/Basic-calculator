@@ -21,6 +21,8 @@ def get_user_operation():
             return user_text,lambda a,b: a * b
         elif user_text == "**":
             return user_text,lambda a,b: a ** b
+        elif user_text == "%":
+                    return user_text,lambda a,b: a * b / 100
         else:
             print("It is not valid enter data")
 
