@@ -1,28 +1,7 @@
-def get_user_number(n):
-    while True:
-        user_text = input(f"Number {n}: ")
-        try:
-            return int(user_text)
-        except:
-            print("It is not valid enter data")
+import calculaotor as calc
 
-def get_user_operation():
-    while True:
-        user_text = input(f"Operation: ")
-        if user_text == "+":
-            return user_text,lambda a,b: a + b
-        elif user_text == "-":
-            return user_text,lambda a,b: a - b
-        elif user_text == "/":
-            return user_text,lambda a,b: a / b
-        elif user_text == "*":
-            return user_text,lambda a,b: a * b
-        elif user_text == "**":
-            return user_text,lambda a,b: a ** b
-        elif user_text == "%":
-                    return user_text,lambda a,b: a * b / 100
-        else:
-            print("It is not valid enter data")
+
+
 
 
 def entering_data(first_user_number = None):
@@ -43,7 +22,7 @@ def want_user_stop_program():
             print("Pleace enter Y or N")
 
 def get_last_result():
-    
+    pass
 
 def open_calculator():
     while True:

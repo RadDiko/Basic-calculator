@@ -16,6 +16,12 @@ class Colculator_history:
     def get_last_result(self):
         return self.last_result
 
+    def copy(self):
+        ch =  Colculator_history()
+        for calculation in self.calculations:
+            ch.add_calculation(calculation)
+        return ch
+
     def __str__(self):
         for calculation in self.calculations:
             print(calculation)
