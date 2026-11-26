@@ -6,5 +6,8 @@ class Calculation:
         self.operation_text = operation_text
         self.result = result
 
+    def get_result(self):
+        return self.result
+    
     def __str__(self):
-        print(f"{self.f_nubmer} {self.operation_text} {self.s_number} = {self.result}")
+        return f"{self.f_nubmer} {self.operation_text} {self.s_number} = {self.result}"

@@ -7,8 +7,13 @@ class Menu:
         self.ligal_user_action = ["N","H","L","E"]
         self.history = h.Colculator_history()
         self.calculator = calc.Calculator()
+        self.is_working = True
+
+    def Is_working(self):
+        return self.is_working
 
     def print_instructions(self):
+        print("")
         print("N - Start calcultor from a new number")
         print("H - History")
         print("L - Start calculator from the last result")
@@ -26,10 +31,20 @@ class Menu:
     def perform_command(self):
         user_action = self.ask_user_action()
 
-        if user_action == "E": pass
-        elif user_action == "H": print(self.get_calculation_history())
-        elif user_action == "L":  self.calculator.calculate(self.history.get_last_result())
-        elif user_action == "N":  self.calculator.calculate()
+        if user_action == "E": self.is_working = False
+        elif user_action == "H": 
+            history_str = self.get_calculation_history()
+            if history_str is None: print("No history yet")
+            print(str(history_str))
+                
+        elif user_action == "L": self.new_calculation(self.history.get_last_result())
+        elif user_action == "N": self.new_calculation()
+        
+
+    def new_calculation(self,f_num = None):
+       calculation =  self.calculator.calculate(f_num)
+       self.history.add_calculation(calculation)
+       print(calculation)
 
     def get_calculation_history(self):
         return self.history.copy()
