@@ -20,7 +20,7 @@ class Menu:
         print("E - Exit programm")
 
     def ask_user_action(self):
-        user_action = input("Action: ")
+        user_action = input("Action: ").capitalize()
 
         if user_action not in self.ligal_user_action:
             print("Invalid command, try again.")
@@ -34,7 +34,9 @@ class Menu:
         if user_action == "E": self.is_working = False
         elif user_action == "H": 
             history_str = self.get_calculation_history()
-            if history_str is None: print("No history yet")
+            if history_str is None: 
+                print("No history yet")
+                return
             print(str(history_str))
                 
         elif user_action == "L": self.new_calculation(self.history.get_last_result())
