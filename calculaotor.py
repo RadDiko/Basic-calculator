@@ -13,18 +13,22 @@ class Calculator:
 
         user_operation_symbol,user_operation =  self.get_user_operation()
         second_user_number =  self.get_user_number("2")
-        return Calculation(first_user_number,second_user_number,user_operation_symbol,user_operation(first_user_number,second_user_number))
+        return Calculation(first_user_number,
+                           second_user_number,
+                           user_operation_symbol,
+                           user_operation(first_user_number,second_user_number)
+                           )
 
-   
+    #Ask user about number
     def get_user_number(self,n):
         while True:
             user_text = input(f"Number {n}: ")
             try:
-                return int(user_text)
+                return float(user_text)
             except:
                 print("It is not valid enter data")
 
-    
+    #Ask user about operation. Return symbol for operation and lamda
     def get_user_operation(self):
         while True:
             user_text = input(f"Operation: ")

@@ -6,6 +6,7 @@ class Colculator_history:
         self.calculations = []
         self.last_result = None
 
+    #add calculation and update last result of calculation
     def add_calculation(self,calculation):
         self.calculations.append(calculation)
         self.last_result = calculation.get_result()
@@ -13,6 +14,7 @@ class Colculator_history:
     def get_last_result(self):
         return self.last_result
 
+    #get copy of history. If list is empty return None
     def copy(self):
         if len(self.calculations):
             ch =  Colculator_history()
@@ -22,6 +24,7 @@ class Colculator_history:
         
         return None
 
+    #Return all calculation. If history is empty return None
     def __str__(self):
         if len(self.calculations):
             string = ""

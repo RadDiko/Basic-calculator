@@ -19,6 +19,7 @@ class Menu:
         print("L - Start calculator from the last result")
         print("E - Exit programm")
 
+    #Return user action 
     def ask_user_action(self):
         user_action = input("Action: ").capitalize()
 
@@ -28,6 +29,7 @@ class Menu:
         
         return user_action
 
+    #Asking user action and perform it
     def perform_command(self):
         user_action = self.ask_user_action()
 
@@ -42,7 +44,7 @@ class Menu:
         elif user_action == "L": self.new_calculation(self.history.get_last_result())
         elif user_action == "N": self.new_calculation()
         
-
+    #Pergorm calculation and add it to history
     def new_calculation(self,f_num = None):
        calculation =  self.calculator.calculate(f_num)
        self.history.add_calculation(calculation)
